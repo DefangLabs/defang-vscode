@@ -45,6 +45,8 @@ jobs:
           cache-dependency-path: ./package-lock.json
       - run: npm ci
       - run: npm run compile
+      - name: Package the extension
+        run: npx --yes @vscode/vsce@4.1.1 package --out "$RUNNER_TEMP/defang.vsix"
 
   ci:
     name: ci
